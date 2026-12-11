@@ -1,0 +1,86 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+skinparam classAttributeIconSize 0
+class Bank {
+  - bankName : String
+  - branchCode : String
+  + verifyPIN(card : Card, pin : int) : boolean
+  + getAccount(accNo : String) : Account
+}
+class Customer {
+  - customerId : int
+  - name : String
+  - address : String
+  - phone : String
+}
+class Card {
+  - cardNumber : String
+  - expiryDate : Date
+  - pinHash : String
+  - blocked : boolean
+  + isValid() : boolean
+}
+abstract class Account {
+  - accountNo : String
+  - balance : double
+  + getBalance() : double
+  + debit(amt : double) : boolean
+  + credit(amt : double) : void
+}
+class SavingsAccount {
+  - interestRate : double
+}
+class CurrentAccount {
+  - overdraftLimit : double
+}
+class ATM {
+  - atmId : String
+  - location : String
+  - cashAvailable : double
+  + readCard() : Card
+  + authenticate(pin : int) : boolean
+  + startTransaction(t : Transaction) : void
+  + ejectCard() : void
+}
+abstract class Transaction {
+  - transactionId : int
+  - date : Date
+  - amount : double
+  + execute() : boolean
+}
+class Withdrawal
+class Deposit
+class BalanceInquiry
+class CashDispenser {
+  + dispense(amt : double) : boolean
+}
+class Keypad {
+  + readInput() : String
+}
+class Screen {
+  + display(msg : String) : void
+}
+class ReceiptPrinter {
+  + print(t : Transaction) : void
+}
+Customer "1" -- "1..*" Card : owns
+Customer "1" -- "1..*" Account : holds
+Card "*" -- "1" Bank : issued by
+Account "*" -- "1" Bank : maintained by
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+Transaction <|-- Withdrawal
+Transaction <|-- Deposit
+Transaction <|-- BalanceInquiry
+ATM "*" -- "1" Bank : connected to
+ATM "1" *-- "1" CashDispenser
+ATM "1" *-- "1" Keypad
+ATM "1" *-- "1" Screen
+ATM "1" *-- "1" ReceiptPrinter
+ATM "1" -- "*" Transaction : performs
+Transaction "*" -- "1" Account : acts on
+@enduml

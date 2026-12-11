@@ -1,0 +1,77 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+skinparam classAttributeIconSize 0
+class Library {
+  - name : String
+  - address : String
+  + addBook(b : Book) : void
+  + removeBook(b : Book) : void
+  + registerMember(m : Member) : void
+}
+class Book {
+  - bookId : int
+  - title : String
+  - author : String
+  - isbn : String
+  - status : String
+  + checkAvailability() : boolean
+  + updateStatus(s : String) : void
+}
+abstract class Member {
+  - memberId : int
+  - name : String
+  - email : String
+  - phone : String
+  + search(title : String) : Book
+  + reserveBook(b : Book) : Reservation
+}
+class Student {
+  - rollNo : String
+  - maxBooks : int = 3
+}
+class Faculty {
+  - department : String
+  - maxBooks : int = 10
+}
+class Librarian {
+  - staffId : int
+  - name : String
+  + issueBook(m : Member, b : Book) : Loan
+  + returnBook(l : Loan) : void
+  + collectFine(f : Fine) : void
+}
+class Loan {
+  - loanId : int
+  - issueDate : Date
+  - dueDate : Date
+  - returnDate : Date
+  + renew() : void
+  + calculateFine() : double
+}
+class Reservation {
+  - reservationId : int
+  - reservedOn : Date
+  + cancel() : void
+}
+class Fine {
+  - fineId : int
+  - amount : double
+  - paid : boolean
+  + pay() : void
+}
+Library "1" o-- "*" Book
+Library "1" o-- "*" Member
+Library "1" o-- "*" Librarian
+Member <|-- Student
+Member <|-- Faculty
+Member "1" -- "*" Loan : borrows
+Book "1" -- "*" Loan : is lent in
+Member "1" -- "*" Reservation : makes
+Book "1" -- "*" Reservation : is reserved in
+Loan "1" *-- "0..1" Fine : may generate
+Librarian "1" -- "*" Loan : processes
+@enduml

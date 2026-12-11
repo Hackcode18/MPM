@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+|Member|
+start
+:Search for a book;
+:Request book at counter;
+|Librarian|
+:Enter member ID and book ID;
+|System|
+:Validate member;
+if (Member valid?) then (yes)
+  :Check book availability;
+  if (Book available?) then (yes)
+    :Create loan record\n(set due date);
+    :Mark book as "Issued";
+    |Librarian|
+    :Hand over book and receipt;
+    |Member|
+    :Read book;
+    :Return book on / before due date;
+    |Librarian|
+    :Scan returned book;
+    |System|
+    if (Returned after due date?) then (yes)
+      :Calculate fine;
+      |Member|
+      :Pay fine;
+      |System|
+    else (no)
+    endif
+    :Mark book as "Available";
+    :Close loan record;
+  else (no)
+    :Offer to reserve the book;
+  endif
+else (no)
+  :Show "Invalid member" message;
+endif
+stop
+@enduml

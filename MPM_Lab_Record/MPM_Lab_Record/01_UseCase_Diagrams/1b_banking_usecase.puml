@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+left to right direction
+actor Customer
+actor "Bank Teller" as Teller
+actor "Bank Manager" as Manager
+rectangle "Banking System" {
+  usecase "Authenticate\n(Login / PIN)" as UC_Auth
+  usecase "Open Account" as UC_Open
+  usecase "Close Account" as UC_Close
+  usecase "Deposit Money" as UC_Dep
+  usecase "Withdraw Money" as UC_Wd
+  usecase "Transfer Funds" as UC_Tr
+  usecase "Check Balance" as UC_Bal
+  usecase "Print Statement" as UC_Stmt
+  usecase "Apply for Loan" as UC_Loan
+  usecase "Approve Loan" as UC_Appr
+  usecase "Verify Customer\nDocuments" as UC_KYC
+  usecase "Check Sufficient Balance" as UC_Suff
+}
+Customer -- UC_Dep
+Customer -- UC_Wd
+Customer -- UC_Tr
+Customer -- UC_Bal
+Customer -- UC_Stmt
+Customer -- UC_Loan
+Customer -- UC_Open
+Teller -- UC_Open
+Teller -- UC_Close
+Teller -- UC_Dep
+Manager -- UC_Appr
+UC_Dep ..> UC_Auth : <<include>>
+UC_Wd ..> UC_Auth : <<include>>
+UC_Tr ..> UC_Auth : <<include>>
+UC_Bal ..> UC_Auth : <<include>>
+UC_Wd ..> UC_Suff : <<include>>
+UC_Tr ..> UC_Suff : <<include>>
+UC_Open ..> UC_KYC : <<include>>
+UC_Appr .> UC_Loan : <<extend>>
+@enduml

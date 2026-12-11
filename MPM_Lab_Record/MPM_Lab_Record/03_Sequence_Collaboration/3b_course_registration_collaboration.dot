@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB; bgcolor=white; nodesep=1.6; ranksep=1.1; splines=true;
+  node [shape=box, fontname="Arial", fontsize=13, style=rounded];
+  edge [fontname="Arial", fontsize=12, arrowhead=vee];
+  stu  [label=<<U>:Student</U><BR/>«actor»>];
+  ui   [label=<<U>:RegistrationUI</U>>];
+  ctl  [label=<<U>:RegistrationController</U>>];
+  st   [label=<<U>:Student (entity)</U>>];
+  co   [label=<<U>:Course</U>>];
+  en   [label=<<U>:Enrollment</U>>];
+  stu -> ui  [label="1: selectCourse(courseId)"];
+  ui  -> ctl [label="2: registerCourse(studentId, courseId)"];
+  ctl -> st  [label="3: getCompletedCourses()"];
+  ctl -> co  [label="4: checkPrerequisites(list)"];
+  ctl -> co  [label="5: checkSeatAvailability()"];
+  ctl -> en  [label="6: [ok] create(studentId, courseId)"];
+  ctl -> co  [label="7: [ok] reduceSeats()"];
+  ctl -> ui  [label="8: showConfirmation() / showError()", style=dashed];
+}

@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+hide empty description
+title State chart of a "Book" object
+[*] --> Available : book added to catalogue
+Available --> Reserved : reserve(member)
+Reserved --> Available : reservation expired / cancelled
+Reserved --> Issued : issue(member)
+Available --> Issued : issue(member)
+Issued --> Issued : renew() [renewals < 2]
+Issued --> Overdue : [today > dueDate]
+Issued --> Available : return() [no reservation]
+Issued --> Reserved : return() [reservation exists]
+Overdue --> Available : return() / payFine()
+Issued --> Lost : reportLost()
+Overdue --> Lost : reportLost()
+Available --> UnderRepair : sendForRepair()
+UnderRepair --> Available : repairDone()
+Lost --> [*] : removed from catalogue
+@enduml

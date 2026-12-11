@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=TB; bgcolor=white; nodesep=1.6; ranksep=1.1; splines=true;
+  node [shape=box, fontname="Arial", fontsize=13, style=rounded];
+  edge [fontname="Arial", fontsize=12, arrowhead=vee];
+  librarian [label=<<U>:Librarian</U><BR/>«actor»>, shape=box];
+  ui   [label=<<U>:IssueBookUI</U>>];
+  ctl  [label=<<U>:LibraryController</U>>];
+  mem  [label=<<U>:Member</U>>];
+  book [label=<<U>:Book</U>>];
+  loan [label=<<U>:Loan</U>>];
+  librarian -> ui  [label="1: enterMemberId(), enterBookId()"];
+  ui  -> ctl  [label="2: issueBook(memberId, bookId)"];
+  ctl -> mem  [label="3: verifyMember(memberId)"];
+  ctl -> book [label="4: checkAvailability(bookId)"];
+  ctl -> loan [label="5: [available] create(memberId, bookId, dueDate)"];
+  ctl -> book [label="6: [available] updateStatus(\"Issued\")"];
+  ctl -> ui   [label="7: showReceipt() / showError()", style=dashed];
+}

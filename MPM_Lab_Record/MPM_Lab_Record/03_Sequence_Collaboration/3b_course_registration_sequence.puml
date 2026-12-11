@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+autonumber
+actor Student
+participant ":RegistrationUI" as UI
+participant ":RegistrationController" as C
+participant ":Student" as S
+participant ":Course" as Co
+participant ":Enrollment" as E
+Student -> UI : selectCourse(courseId)
+activate UI
+UI -> C : registerCourse(studentId, courseId)
+activate C
+C -> S : getCompletedCourses()
+activate S
+S --> C : completedList
+deactivate S
+C -> Co : checkPrerequisites(completedList)
+activate Co
+Co --> C : prerequisitesMet
+deactivate Co
+C -> Co : checkSeatAvailability()
+activate Co
+Co --> C : seatsLeft
+deactivate Co
+alt prerequisites met AND seats available
+  C -> E : create(studentId, courseId)
+  activate E
+  E --> C : enrollmentId
+  deactivate E
+  C -> Co : reduceSeats()
+  C --> UI : registrationSuccess
+  UI --> Student : show confirmation
+else otherwise
+  C --> UI : registrationFailed(reason)
+  UI --> Student : show error message
+end
+deactivate C
+deactivate UI
+@enduml

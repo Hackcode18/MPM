@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+left to right direction
+skinparam packageStyle rectangle
+actor Member
+actor Librarian
+actor "Admin" as Admin
+rectangle "Library Information System" {
+  usecase "Login" as UC_Login
+  usecase "Search Book" as UC_Search
+  usecase "Reserve Book" as UC_Reserve
+  usecase "Issue Book" as UC_Issue
+  usecase "Return Book" as UC_Return
+  usecase "Renew Book" as UC_Renew
+  usecase "Check Availability" as UC_Check
+  usecase "Calculate Fine" as UC_Fine
+  usecase "Pay Fine" as UC_Pay
+  usecase "Manage Books\n(add / update / delete)" as UC_Books
+  usecase "Manage Members" as UC_Members
+  usecase "Generate Reports" as UC_Report
+}
+Member -- UC_Search
+Member -- UC_Reserve
+Member -- UC_Renew
+Member -- UC_Pay
+Librarian -- UC_Issue
+Librarian -- UC_Return
+Librarian -- UC_Books
+Librarian -- UC_Members
+Admin -- UC_Report
+Admin -- UC_Members
+UC_Issue ..> UC_Login : <<include>>
+UC_Issue ..> UC_Check : <<include>>
+UC_Reserve ..> UC_Login : <<include>>
+UC_Renew ..> UC_Login : <<include>>
+UC_Fine .> UC_Return : <<extend>>
+UC_Pay .> UC_Fine : <<extend>>
+@enduml

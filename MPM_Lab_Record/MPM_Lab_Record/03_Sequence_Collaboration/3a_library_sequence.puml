@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+autonumber
+actor Librarian
+participant ":IssueBookUI" as UI
+participant ":LibraryController" as C
+participant ":Member" as M
+participant ":Book" as B
+participant ":Loan" as L
+Librarian -> UI : enterMemberId, enterBookId
+activate UI
+UI -> C : issueBook(memberId, bookId)
+activate C
+C -> M : verifyMember(memberId)
+activate M
+M --> C : memberValid
+deactivate M
+C -> B : checkAvailability(bookId)
+activate B
+B --> C : status
+deactivate B
+alt book is available
+  C -> L : create(memberId, bookId, dueDate)
+  activate L
+  L --> C : loanCreated
+  deactivate L
+  C -> B : updateStatus("Issued")
+  activate B
+  B --> C : updated
+  deactivate B
+  C --> UI : issueSuccess(dueDate)
+  UI --> Librarian : show receipt
+else book not available
+  C --> UI : issueFailed("Not available")
+  UI --> Librarian : show error message
+end
+deactivate C
+deactivate UI
+@enduml

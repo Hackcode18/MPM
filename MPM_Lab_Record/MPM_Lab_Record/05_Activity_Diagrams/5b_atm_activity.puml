@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+|Customer|
+start
+:Insert ATM card;
+|ATM / Bank System|
+:Read card and ask for PIN;
+|Customer|
+:Enter PIN;
+|ATM / Bank System|
+:Validate PIN;
+if (PIN correct?) then (yes)
+  :Show menu;
+  |Customer|
+  :Select "Withdraw cash";
+  :Enter amount;
+  |ATM / Bank System|
+  if (Balance sufficient?) then (yes)
+    if (Cash available in ATM?) then (yes)
+      :Dispense cash;
+      :Update account balance;
+      :Print receipt;
+    else (no)
+      :Show "ATM out of cash";
+    endif
+  else (no)
+    :Show "Insufficient balance";
+  endif
+else (no)
+  if (3 wrong attempts?) then (yes)
+    :Retain card and block;
+  else (no)
+    :Show "Wrong PIN, try again";
+  endif
+endif
+:Eject card;
+|Customer|
+:Take card, cash and receipt;
+stop
+@enduml

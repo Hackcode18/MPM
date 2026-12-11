@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+hide empty description
+title State chart of an "ATM" object
+[*] --> Idle
+Idle --> CardInserted : insertCard()
+CardInserted --> PINEntry : cardReadOK / askPIN()
+CardInserted --> Idle : cardUnreadable / ejectCard()
+PINEntry --> Authenticated : [PIN correct]
+PINEntry --> PINEntry : [PIN wrong AND attempts < 3] / showError()
+PINEntry --> CardRetained : [PIN wrong AND attempts = 3]
+Authenticated --> Processing : selectTransaction()
+Processing --> Dispensing : [withdraw AND balance OK]
+Processing --> Authenticated : [failed] / showMessage()
+Processing --> Authenticated : [balance / deposit done]
+Dispensing --> Authenticated : cashTaken / printReceipt()
+Authenticated --> EjectingCard : exit() or timeout
+EjectingCard --> Idle : cardTaken
+CardRetained --> Idle : bank unblocks
+Idle --> OutOfService : fault / noCash
+OutOfService --> Idle : maintenance done
+@enduml
